@@ -173,12 +173,14 @@ body {
 	position: relative;
 }
 
+
 .dots {
-	display: flex;
-	justify-content: center;
-	gap: 10px;
-	margin: 60px auto 0 auto;
-	max-width: 1200px;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin: 60px auto 0 auto;
+    max-width: 1200px;
+    flex-wrap: wrap;
 }
 
 .dot {
