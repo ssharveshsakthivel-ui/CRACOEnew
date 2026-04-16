@@ -5,7 +5,7 @@ const teamMembers = [
     { name: "Shreevardhann", role: "CTO", linkedin: "https://www.linkedin.com/in/shreevardhann-a-955848348", instagram: "https://www.instagram.com/shreevardhann_a" },
     { name: "Shalini", role: "Marketing Manager", linkedin: "#", instagram: "#" },
     { name: "Sujithra", role: "DEV TL", linkedin: "#", instagram: "#" },
-    { name: "Sakthivel S M", role: "Co Founder", linkedin: "https://www.linkedin.com/in/sakthivelmeganathan/", instagram: "https://www.instagram.com/s_akthi_.07/" },
+    { name: "Sakthivel S M", role: "CFO", linkedin: "https://www.linkedin.com/in/sakthivelmeganathan/", instagram: "https://www.instagram.com/s_akthi_.07/" },
 ];
 
 const cards = document.querySelectorAll(".card");
