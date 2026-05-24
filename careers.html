@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Careers - Join CRACOE's Elite Software & AI Development Team</title>
+
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Discover open opportunities in artificial intelligence, software engineering, and data analytics at CRACOE. Shape the autonomous systems of tomorrow." />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://cracoe.com/careers.html" />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="modern-style.css" />
+    <link rel="stylesheet" href="modern-utilities.css" />
+
+    <!-- CSS Styling Frameworks (Tailwind CDN + GSAP CDN) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+
+    <!-- Custom Advanced UI Styles -->
+    <style>
+        /* Custom Tailwind override & base variables */
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+            background: #040404;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        .mono-font {
+            font-family: 'IBM Plex Mono', monospace;
+        }
+
+        /* Ambient Glow Elements */
+        .ambient-glow-1 {
+            position: fixed;
+            top: -10%;
+            right: 0%;
+            width: 60vw;
+            height: 60vw;
+            background: radial-gradient(circle, rgba(16, 185, 129, 0.04) 0%, transparent 70%);
+            pointer-events: none;
+            z-index: 0;
+            filter: blur(100px);
+        }
+
+        .ambient-glow-2 {
+            position: fixed;
+            bottom: -15%;
+            left: -10%;
+            width: 60vw;
+            height: 60vw;
+            background: radial-gradient(circle, rgba(59, 130, 246, 0.04) 0%, transparent 70%);
+            pointer-events: none;
+            z-index: 0;
+            filter: blur(100px);
+        }
+
+        /* Scanline Overlay styling */
+        .scanlines {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 100;
+            background: linear-gradient(
+                rgba(18, 16, 16, 0) 50%, 
+                rgba(0, 0, 0, 0.25) 50%
+            );
+            background-size: 100% 4px;
+            opacity: 0.15;
+        }
+
+        /* Glassmorphism Card Design */
+        .glass-card {
+            background: rgba(10, 10, 10, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 16px;
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6);
+            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .glass-card:hover {
+            border-color: rgba(59, 130, 246, 0.25);
+            box-shadow: 0 20px 50px rgba(59, 130, 246, 0.08);
+            transform: translateY(-2px);
+        }
+
+        /* Button Animations */
+        .glow-btn {
+            background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 100%);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 4px 15px rgba(37, 99, 235, 0.25);
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .glow-btn:hover {
+            box-shadow: 0 6px 20px rgba(37, 99, 235, 0.45);
+            transform: translateY(-1px);
+        }
+
+        /* Category Filter Tabs */
+        .filter-tab {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            color: #888888;
+            transition: all 0.3s ease;
+        }
+
+        .filter-tab:hover {
+            color: #ffffff;
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .filter-tab.active {
+            background: #ffffff;
+            color: #000000;
+            border-color: #ffffff;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(255, 255, 255, 0.1);
+        }
+
+        /* Verification HUD Search Widget styling */
+        .hud-widget {
+            border: 1px dashed rgba(16, 185, 129, 0.2);
+            background: rgba(16, 185, 129, 0.02);
+            border-radius: 16px;
+            transition: all 0.4s ease;
+        }
+
+        .hud-widget:hover {
+            border-color: rgba(16, 185, 129, 0.5);
+            background: rgba(16, 185, 129, 0.04);
+            box-shadow: 0 0 30px rgba(16, 185, 129, 0.03);
+        }
+
+        /* Overlay Modals */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.88);
+            backdrop-filter: blur(15px);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .modal-panel {
+            background: #0b0b0b;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            width: 100%;
+            max-width: 620px;
+            box-shadow: 0 35px 70px rgba(0, 0, 0, 0.8);
+            transform: scale(0.92);
+            transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .modal-overlay.active .modal-panel {
+            transform: scale(1);
+        }
+
+        /* Certificate HUD Modal panel (Takes 3D card tilt) */
+        .cert-modal-panel {
+            background: #090909;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 24px;
+            width: 95%;
+            max-width: 780px;
+            box-shadow: 0 40px 80px rgba(0, 0, 0, 0.9);
+            transform: scale(0.9);
+            transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .modal-overlay.active .cert-modal-panel {
+            transform: scale(1);
+        }
+
+        /* Certificate Visual Card Layout */
+        .cert-card {
+            background: linear-gradient(135deg, rgba(12, 12, 12, 0.95) 0%, rgba(4, 4, 4, 0.98) 100%);
+            border: 1px solid rgba(16, 185, 129, 0.15);
+            border-radius: 20px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.8), 0 0 40px rgba(16, 185, 129, 0.03);
+            transform-style: preserve-3d;
+            perspective: 1000px;
+            background-image: radial-gradient(circle at var(--spotlight-x, 50%) var(--spotlight-y, 50%), rgba(16, 185, 129, 0.08) 0%, transparent 60%);
+            transition: border-color 0.4s ease, box-shadow 0.4s ease;
+        }
+
+        .cert-card:hover {
+            border-color: rgba(16, 185, 129, 0.35);
+            box-shadow: 0 30px 70px rgba(0, 0, 0, 0.9), 0 0 50px rgba(16, 185, 129, 0.08);
+        }
+
+        .hologram-shine {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(125deg, transparent 40%, rgba(255, 255, 255, 0.03) 50%, transparent 60%);
+            background-size: 200% 200%;
+            background-position: var(--shine-x, 0%) var(--shine-y, 0%);
+            pointer-events: none;
+            mix-blend-mode: overlay;
+            z-index: 2;
+        }
+
+        .status-badge {
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            color: #10b981;
+            text-shadow: 0 0 10px rgba(16, 185, 129, 0.5);
+            box-shadow: 0 0 15px rgba(16, 185, 129, 0.1);
+        }
+
+        /* Scramble scanning overlay */
+        @keyframes scanline-anim {
+            0% { transform: translateY(-100%); }
+            100% { transform: translateY(100%); }
+        }
+
+        .scanner-beam {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(to right, transparent, rgba(16, 185, 129, 0.5), transparent);
+            box-shadow: 0 0 15px rgba(16, 185, 129, 0.5);
+            animation: scanline-anim 4s linear infinite;
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        /* Loading Spinner */
+        .spinner {
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-top: 2px solid #3b82f6;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Alert Toasts styling */
+        .hud-toast {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            z-index: 2000;
+            background: rgba(10, 10, 10, 0.95);
+            border: 1px solid #10b981;
+            box-shadow: 0 10px 40px rgba(16, 185, 129, 0.2);
+            border-radius: 8px;
+            transform: translateY(150%);
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .hud-toast.active {
+            transform: translateY(0);
+        }
+
+        /* Custom inputs */
+        .glow-input:focus {
+            outline: none;
+            border-color: #3b82f6;
+            box-shadow: 0 0 15px rgba(59, 130, 246, 0.25);
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Background dynamic mesh canvas -->
+    <canvas id="particle-canvas" style="position: fixed; inset: 0; pointer-events: none; z-index: 1; opacity: 0.6;"></canvas>
+
+    <div class="ambient-glow-1"></div>
+    <div class="ambient-glow-2"></div>
+    <div class="scanlines"></div>
+
+    <!-- Top Bar Navigation (Matches index.html exactly) -->
+    <div id="lux-topbar" class="fixed top-0 left-0 w-full z-50 backdrop-blur-md h-14 flex items-center px-8 justify-between border-b border-white/5 bg-black/30">
+        <div class="flex items-center gap-3">
+            <span class="inline-block w-3 h-3 rounded-sm bg-white mr-2"></span>
+            <span id="lux-time" class="font-mono text-xs tracking-widest text-white hidden md:inline">INR 00:00:00 GMT +5:30</span>
+        </div>
+        <div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
+            <a href="index.html" class="text-white text-lg md:text-2xl font-light tracking-widest" style="font-family: 'Space Grotesk', sans-serif; letter-spacing: 0.15em;">CRACOE</a>
+        </div>
+        <div class="ml-auto flex items-center" style="gap: 1.5rem;">
+            <span class="mono-font text-[10px] text-blue-400 border border-blue-500/20 bg-blue-500/5 px-2 py-0.5 rounded tracking-widest uppercase hidden md:inline font-semibold">Ledger Node: ACTIVE</span>
+            <span id="menu-toggle" class="uppercase text-white text-sm tracking-widest font-semibold cursor-pointer">MENU</span>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="relative z-10 pt-28 pb-20 px-4">
+        <div class="container mx-auto max-w-6xl">
+            
+            <!-- Hero Header Section -->
+            <div class="mb-14 text-center md:text-left md:flex justify-between items-end gap-8">
+                <div class="max-w-2xl">
+                    <div class="mono-font text-blue-500 text-xs tracking-widest uppercase mb-3">// Careers at CRACOE</div>
+                    <h1 class="text-4xl md:text-6xl font-extralight tracking-tight mb-4 leading-tight">
+                        BUILDING <strong class="font-bold text-transparent bg-clip-text bg-gradient-to-r from-blue-500 via-indigo-400 to-emerald-400">INTELLIGENT</strong> SYSTEMS
+                    </h1>
+                    <p class="text-gray-400 font-light max-w-xl text-sm md:text-base leading-relaxed">
+                        We build living technology networks. Join an autonomous, collaborative team focused on AI architectures, advanced analytics, and strategic cloud computing.
+                    </p>
+                </div>
+
+                <div class="mt-8 md:mt-0 text-center md:text-right font-mono text-[10px] text-gray-500 uppercase tracking-widest">
+                    <span>* Namakkal, India HQ // secure node synced</span>
+                </div>
+            </div>
+
+            <!-- Main Layout Grid (Jobs Left, Certificate/Widget Right) -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
+                
+                <!-- Left Column: Jobs Panel (Takes 2/3 size) -->
+                <div class="lg:col-span-2 space-y-8">
+                    <!-- Filters Grid -->
+                    <div class="flex flex-wrap items-center gap-3 border-b border-white/5 pb-6">
+                        <button class="filter-tab px-4 py-1.5 rounded-full text-xs font-mono active" data-filter="all">ALL_POSITIONS</button>
+                        <button class="filter-tab px-4 py-1.5 rounded-full text-xs font-mono" data-filter="engineering">ENGINEERING</button>
+                        <button class="filter-tab px-4 py-1.5 rounded-full text-xs font-mono" data-filter="consulting">CONSULTING</button>
+                        <button class="filter-tab px-4 py-1.5 rounded-full text-xs font-mono" data-filter="marketing">MARKETING</button>
+                        <button class="filter-tab px-4 py-1.5 rounded-full text-xs font-mono" data-filter="operations">OPERATIONS</button>
+                    </div>
+
+                    <!-- Loading Indicator for Jobs -->
+                    <div id="jobs-loading" class="flex flex-col items-center justify-center py-20 text-gray-500">
+                        <div class="spinner mb-4"></div>
+                        <div class="mono-font text-xs uppercase tracking-widest">Accessing Ledger Roles...</div>
+                    </div>
+
+                    <!-- Empty State for Jobs -->
+                    <div id="jobs-empty" style="display: none;" class="glass-card p-12 text-center flex flex-col items-center justify-center border-dashed border-white/10">
+                        <div class="text-3xl text-gray-600 mb-3">📭</div>
+                        <h3 class="text-lg font-light mb-1">No Active Slots</h3>
+                        <p class="text-sm text-gray-500 font-light max-w-sm">No career positions fit the current filters. Please check back later or review administrative parameters.</p>
+                    </div>
+
+                    <!-- Dynamic Jobs Container -->
+                    <div id="jobs-container" class="space-y-6">
+                        <!-- Loaded dynamically -->
+                    </div>
+                </div>
+
+                <!-- Right Column: Quick Verification HUD Widget (Takes 1/3 size) -->
+                <div class="space-y-6">
+                    <!-- Certificate Search Card -->
+                    <div class="glass-card hud-widget p-6">
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="mono-font text-xs text-emerald-400 uppercase tracking-widest font-semibold">Verification Node</span>
+                            <span class="w-2 h-2 bg-emerald-500 rounded-full animate-ping"></span>
+                        </div>
+                        <h3 class="text-base font-medium mb-3">Certificate Ledger lookup</h3>
+                        <p class="text-xs text-gray-400 font-light leading-relaxed mb-5">
+                            Verify security keys of learning credentials issued by CRACOE directly within this sub-node ledger.
+                        </p>
+                        
+                        <form id="widget-verify-form" class="space-y-3">
+                            <div class="relative">
+                                <input type="text" id="widget-cert-id" class="w-full bg-black/50 border border-emerald-500/20 focus:border-emerald-500/50 rounded-lg py-3 px-4 text-white font-mono text-xs placeholder-gray-600 focus:outline-none focus:ring-1 focus:ring-emerald-500/30" placeholder="Certificate ID (e.g. CC-2026-AI99)" required autocomplete="off" />
+                            </div>
+                            <button type="submit" id="widget-verify-btn" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-mono text-xs tracking-wider uppercase py-3 rounded-lg transition-colors cursor-pointer font-semibold flex items-center justify-center gap-2">
+                                <span id="widget-btn-text">Audit Credential</span>
+                                <div id="widget-btn-spinner" class="spinner" style="display: none; width:14px; height:14px; border-top-color:#ffffff;"></div>
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Extra Info Glass Card -->
+                    <div class="glass-card p-6 border-white/5 bg-gradient-to-br from-black/40 to-white/[0.01]">
+                        <h4 class="text-sm font-semibold mb-3">Equal Opportunity Core</h4>
+                        <p class="text-xs text-gray-400 leading-relaxed font-light">
+                            CRACOE is built on algorithmic meritocracy. We value talent, high intellectual curiosity, and autonomous performance metrics. We welcome applicants of all backgrounds.
+                        </p>
+                        <div class="mt-4 flex items-center justify-between text-[10px] text-gray-500 font-mono">
+                            <span>* Open-source protocols</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </main>
+
+    <!-- 1. CERTIFICATE SECURE LEDGER LOOKUP OVERLAY MODAL (Spectacular 3D tilting certified card) -->
+    <div class="modal-overlay" id="cert-modal">
+        <div class="cert-modal-panel p-6 md:p-10 relative">
+            <div class="scanner-beam" id="scanner-line" style="display:none;"></div>
+            
+            <div class="flex justify-between items-start mb-6">
+                <div>
+                    <span class="mono-font text-emerald-400 text-xs tracking-widest uppercase">// Ledger Lookup Audit //</span>
+                    <h3 class="text-xl font-bold text-white mt-1">Cryptographic Ledger Record</h3>
+                </div>
+                <button id="close-cert-modal" class="text-gray-500 hover:text-white text-3xl font-light cursor-pointer transition-colors p-1 leading-none">&times;</button>
+            </div>
+
+            <!-- Verification Progress Matrix text -->
+            <div id="cert-scanning-node" style="display:none;" class="text-center py-20 mono-font text-xs text-emerald-500 uppercase tracking-widest space-y-2">
+                <div class="animate-pulse">🔎 SECURE_LEDGER_AUDIT IN_PROGRESS...</div>
+                <div class="text-[10px] text-gray-600" id="matrix-scramble-text">DECRYPTING CREDENTIAL SIGNATURE NODES...</div>
+            </div>
+
+            <!-- CERTIFICATE SUCCESS VISUAL -->
+            <div id="cert-success-node" style="display:none;">
+                <div class="cert-card p-6 md:p-10 relative flex flex-col justify-between min-h-[400px]">
+                    <div class="hologram-shine"></div>
+                    <!-- Digital background lines -->
+                    <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(16,185,129,0.04)_0%,transparent_60%)] pointer-events:none;"></div>
+                    <div class="absolute right-8 top-8 opacity-[0.03] select-none text-8xl pointer-events-none font-bold">CRACOE</div>
+                    
+                    <!-- Top HUD Info -->
+                    <div class="flex justify-between items-start gap-4 mb-6">
+                        <div>
+                            <span class="mono-font text-[9px] text-gray-500 uppercase tracking-widest block">Audit Node ID</span>
+                            <span class="mono-font text-[10px] text-blue-400 font-bold" id="cert-block-hash">SHA256://SECURE-HASH</span>
+                        </div>
+                        <div class="status-badge px-3 py-1 rounded text-[10px] font-mono tracking-widest flex items-center gap-1.5 uppercase font-semibold">
+                            <span class="w-1.5 h-1.5 bg-emerald-500 rounded-full animate-ping"></span>
+                            <span>Verified Ledger Record</span>
+                        </div>
+                    </div>
+
+                    <!-- Certificate Body -->
+                    <div class="my-auto">
+                        <span class="mono-font text-xs text-emerald-400 uppercase tracking-widest block mb-1">CRACOE Secure Registrar</span>
+                        <h3 class="text-2xl md:text-3xl font-extralight tracking-tight mb-2" id="cert-recipient-name">Recipient Name</h3>
+                        <p class="text-xs md:text-sm text-gray-400 max-w-xl font-light mb-6">
+                            has completed all curriculum, practical lab protocols, and advanced project evaluation criteria for:
+                            <strong class="text-white block mt-1 text-sm md:text-base font-semibold" id="cert-course-name">Advanced Neural Architecture Specialization</strong>
+                        </p>
+                    </div>
+
+                    <!-- Footer Details -->
+                    <div class="flex flex-col md:flex-row justify-between items-stretch md:items-end gap-4 pt-4 border-t border-white/5 mt-6">
+                        <div class="grid grid-cols-3 gap-4 font-mono text-[10px]">
+                            <div>
+                                <span class="text-gray-500 block uppercase">Serial Key</span>
+                                <span class="text-white font-semibold tracking-wider" id="cert-serial-id">CC-2026-AI99</span>
+                            </div>
+                            <div>
+                                <span class="text-gray-500 block uppercase">Issue Date</span>
+                                <span class="text-white" id="cert-issue-date">2026-05-24</span>
+                            </div>
+                            <div>
+                                <span class="text-gray-500 block uppercase">Grading</span>
+                                <span class="text-emerald-400 font-bold" id="cert-evaluation-grade">Grade S (Elite)</span>
+                            </div>
+                        </div>
+                        
+                        <!-- Verification QR Code -->
+                        <div class="hidden print:flex flex-col items-center md:items-end gap-1 select-none">
+                            <div class="p-1 bg-white rounded flex items-center justify-center shadow-lg border border-white/10">
+                                <img id="cert-qr-code" src="" alt="Scan to Verify" class="w-14 h-14 object-contain" />
+                            </div>
+                            <span class="text-[7px] text-gray-500 font-mono tracking-widest uppercase mt-0.5">Scan to Verify</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CERTIFICATE ERROR GLITCH VISUAL -->
+            <div id="cert-error-node" style="display:none;">
+                <div class="border border-red-500/20 bg-red-500/5 p-6 rounded-2xl flex flex-col md:flex-row items-center gap-6">
+                    <div class="w-12 h-12 rounded-full bg-red-500/10 border border-red-500/30 flex items-center justify-center text-red-500 text-2xl font-mono select-none">
+                        ⚠️
+                    </div>
+                    <div class="flex-1 text-center md:text-left">
+                        <h3 class="mono-font text-red-500 text-xs uppercase tracking-widest mb-1.5 font-bold">Ledger Verification Failed</h3>
+                        <p class="text-sm text-white font-light mb-1">Credential code <span class="font-mono font-bold text-red-400" id="cert-error-serial-key">CC-INVALID</span> not registered.</p>
+                        <p class="text-[11px] text-gray-500 font-mono">The typed code did not match any authenticated cryptographic block record in the secure registry system. Please verify parameters.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. JOB APPLICATION MODAL -->
+    <div class="modal-overlay" id="app-modal">
+        <div class="modal-panel p-6 md:p-8 max-h-[90vh] overflow-y-auto">
+            <div class="flex justify-between items-start mb-6">
+                <div>
+                    <span class="mono-font text-blue-400 text-xs tracking-widest uppercase">// Application Node //</span>
+                    <h3 class="text-xl md:text-2xl font-bold mt-1" id="modal-job-title">Job Title</h3>
+                    <p class="text-xs text-gray-500 font-mono mt-0.5" id="modal-job-meta">Engineering / Full-time</p>
+                </div>
+                <button id="close-modal-btn" class="text-gray-500 hover:text-white text-3xl font-light cursor-pointer transition-colors p-1 leading-none">&times;</button>
+            </div>
+
+            <form id="app-form" class="space-y-4">
+                <input type="hidden" id="app-job-id" />
+
+                <div class="space-y-1">
+                    <label class="block text-xs font-mono text-gray-400 uppercase">Candidate Name</label>
+                    <input type="text" id="app-name" class="w-full bg-black/40 border border-white/10 rounded-lg p-3 text-sm text-white focus:outline-none focus:border-blue-500" placeholder="e.g. John Doe" required />
+                </div>
+
+                <div class="space-y-1">
+                    <label class="block text-xs font-mono text-gray-400 uppercase">Contact Email</label>
+                    <input type="email" id="app-email" class="w-full bg-black/40 border border-white/10 rounded-lg p-3 text-sm text-white focus:outline-none focus:border-blue-500" placeholder="e.g. john@example.com" required />
+                </div>
+
+                <div class="space-y-1">
+                    <label class="block text-xs font-mono text-gray-400 uppercase">Portfolio / Resume Link</label>
+                    <input type="url" id="app-resume" class="w-full bg-black/40 border border-white/10 rounded-lg p-3 text-sm text-white focus:outline-none focus:border-blue-500" placeholder="e.g. https://github.com/johndoe" required />
+                </div>
+
+                <div class="space-y-1">
+                    <label class="block text-xs font-mono text-gray-400 uppercase">Cover Transmission (Optional)</label>
+                    <textarea id="app-message" rows="4" class="w-full bg-black/40 border border-white/10 rounded-lg p-3 text-sm text-white focus:outline-none focus:border-blue-500 resize-none" placeholder="Briefly transmit your engineering context..."></textarea>
+                </div>
+
+                <div class="pt-2">
+                    <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-mono text-sm tracking-wider uppercase py-3.5 rounded-lg transition-colors cursor-pointer font-semibold">
+                        Transmit Application
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- HUD Success Toast Alert Notification -->
+    <div class="hud-toast p-4 flex items-center gap-3" id="hud-toast">
+        <span class="text-emerald-500 text-lg font-mono">✓</span>
+        <div class="font-mono text-xs text-white">
+            <span class="text-emerald-400 uppercase font-bold block">Transmission Successful</span>
+            <span>Application submitted to secure recruitment registrar.</span>
+        </div>
+    </div>
+
+    <!-- Footer (Matches index.html exactly) -->
+    <footer class="footer relative z-10 border-t border-white/5 bg-black" style="background-color: #000000;">
+        <div class="footer-container">
+            <div class="footer-column">
+                <h3 class="footer-title">VISUALISING THIS WORLD<br>AND THE NEXT</h3>
+            </div>
+            <div class="footer-column">
+                <h4 class="footer-heading">■ DISCOVER MORE</h4>
+                <ul class="footer-links">
+                    <li><a href="index.html">HOME</a></li>
+                    <li><a href="work.html">WORK</a></li>
+                    <li><a href="services.html">SERVICES</a></li>
+                    <li><a href="our-team.html">OUR TEAM</a></li>
+                    <li><a href="contact.html">CONTACT US</a></li>
+                    <li><a href="careers.html">CAREERS</a></li>
+                    <li><a href="https://connect.cracoe.com">CRACOE CONNECT</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4 class="footer-heading">■ JOIN THE CONVERSATION</h4>
+                <ul class="footer-links">
+                    <li><a href="https://www.instagram.com/cracoe__official/" target="_blank" rel="noopener">INSTAGRAM</a></li>
+                    <li><a href="https://www.linkedin.com/in/cracoe-undefined-a61219387/" target="_blank" rel="noopener">LINKEDIN</a></li>
+                    <li><a href="https://x.com/CRACOE_official" target="_blank" rel="noopener">X</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4 class="footer-heading">■ MORE DETAILS</h4>
+                <p class="footer-tagline" style="margin-bottom: 0.5rem;">CONTACT US AT</p>
+                <p class="footer-contact">info@cracoe.com</p>
+                <p class="footer-contact" style="font-size: 0.875rem; text-transform: uppercase; line-height: 1.6;">
+                    H448 HIGH SCHOOL ROAD<br>
+                    P.VELUR , NAMAKKAL<br>
+                    TAMILNADU<br>
+                    INDIA
+                </p>
+                <p class="footer-contact">
+                    <a href="contact.html" style="text-decoration: underline; color: #ffffff;">↳ CONTACT US</a>
+                </p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2025 CRACOE. All rights reserved. | <a href="privacy-policy.html">Privacy Policy</a></p>
+        </div>
+    </footer>
+
+    <!-- Dynamic 6-item Menu Overlay -->
+    <div id="menu-overlay" style="position: fixed; top: 0; right: 0; width: 100vw; height: 100vh; z-index: 1000; display: none; font-family: 'Italiana', serif; overflow-y: auto; background-color: #0b0b0b;">
+        <div class="menu-bg-noise" style="position: absolute; inset: 0; opacity: 0.03; background-image: url('data:image/svg+xml,%3Csvg viewBox=&quot;0 0 200 200&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot;%3E%3Cfilter id=&quot;noiseFilter&quot;%3E%3CfeTurbulence type=&quot;fractalNoise&quot; baseFrequency=&quot;0.8&quot; numOctaves=&quot;3&quot; stitchTiles=&quot;stitch&quot;/%3E%3C/filter%3E%3Crect width=&quot;100%&quot; height=&quot;100%&quot; filter=&quot;url(%23noiseFilter)&quot;/%3E%3C/svg%3E'); pointer-events: none;"></div>
+        <div style="position: absolute; top: -20%; right: -10%; width: 60vw; height: 60vw; background: radial-gradient(circle, rgba(255,255,255,0.03) 0%, transparent 70%); border-radius: 50%; pointer-events: none; filter: blur(80px);"></div>
+        <link href="https://fonts.googleapis.com/css2?family=Italiana&display=swap" rel="stylesheet">
+        
+        <style>
+            #menu-overlay.entering { animation: menuFadeIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+            #menu-overlay.exiting { animation: menuFadeOut 0.6s cubic-bezier(0.7, 0, 0.84, 0) forwards; }
+            @keyframes menuFadeIn { from { opacity: 0; } to { opacity: 1; } }
+            @keyframes menuFadeOut { from { opacity: 1; } to { opacity: 0; } }
+            .editorial-line { position: absolute; bottom: 0; left: 0; width: 100%; height: 1px; background-color: rgba(255, 255, 255, 0.2); transform-origin: left; transition: background-color 0.4s ease; }
+            .editorial-line::after { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background-color: #ffffff; transform: scaleX(0); transform-origin: left; transition: transform 0.6s cubic-bezier(0.19, 1, 0.22, 1); }
+            .menu-item-container:hover .editorial-line::after { transform: scaleX(1); }
+            .menu-item-container:hover .editorial-line { background-color: rgba(255, 255, 255, 0.4); }
+            .editorial-text { transition: transform 0.6s cubic-bezier(0.19, 1, 0.22, 1), opacity 0.4s ease; opacity: 0.7; }
+            .menu-item-container:hover .editorial-text { transform: translateX(20px); opacity: 1; }
+            .editorial-number { font-family: 'Inter', sans-serif; font-size: 14px; font-weight: 300; color: rgba(255, 255, 255, 0.4); margin-right: 20px; transition: color 0.4s ease; }
+            .menu-item-container:hover .editorial-number { color: #ffffff; }
+        </style>
+
+        <!-- Desktop Menu -->
+        <div class="desktop-menu" style="display: none; position: relative; z-index: 10; height: 100%; width: 100%;">
+            <div style="position: absolute; top: 40px; right: 60px; z-index: 50; cursor: pointer;">
+                <span id="menuClose" style="text-transform: uppercase; color: #ffffff; font-size: 12px; letter-spacing: 0.1em; font-family: 'Inter', sans-serif; opacity: 0.7; transition: opacity 0.3s ease;">Close</span>
+            </div>
+            <div style="display: flex; align-items: center; justify-content: center; min-height: 100vh; width: 100%; padding: 60px 0;">
+                <nav id="animated-nav" style="display: flex; flex-direction: column; width: 60%; max-width: 800px;">
+                    <a href="index.html" class="menu-item-container" style="text-decoration: none; position: relative; padding: 30px 0; display: flex; align-items: baseline;">
+                        <span class="editorial-number">01</span>
+                        <span class="editorial-text" style="color: #ffffff; font-size: 64px; font-weight: 400; text-transform: uppercase; letter-spacing: 0.02em;">Home</span>
+                        <div class="editorial-line"></div>
+                    </a>
+                    <a href="services.html" class="menu-item-container" style="text-decoration: none; position: relative; padding: 30px 0; display: flex; align-items: baseline;">
+                        <span class="editorial-number">02</span>
+                        <span class="editorial-text" style="color: #ffffff; font-size: 64px; font-weight: 400; text-transform: uppercase; letter-spacing: 0.02em;">Services</span>
+                        <div class="editorial-line"></div>
+                    </a>
+                    <a href="our-team.html" class="menu-item-container" style="text-decoration: none; position: relative; padding: 30px 0; display: flex; align-items: baseline;">
+                        <span class="editorial-number">03</span>
+                        <span class="editorial-text" style="color: #ffffff; font-size: 64px; font-weight: 400; text-transform: uppercase; letter-spacing: 0.02em;">Team</span>
+                        <div class="editorial-line"></div>
+                    </a>
+                    <a href="work.html" class="menu-item-container" style="text-decoration: none; position: relative; padding: 30px 0; display: flex; align-items: baseline;">
+                        <span class="editorial-number">04</span>
+                        <span class="editorial-text" style="color: #ffffff; font-size: 64px; font-weight: 400; text-transform: uppercase; letter-spacing: 0.02em;">Work</span>
+                        <div class="editorial-line"></div>
+                    </a>
+                    <a href="contact.html" class="menu-item-container" style="text-decoration: none; position: relative; padding: 30px 0; display: flex; align-items: baseline;">
+                        <span class="editorial-number">05</span>
+                        <span class="editorial-text" style="color: #ffffff; font-size: 64px; font-weight: 400; text-transform: uppercase; letter-spacing: 0.02em;">Contact</span>
+                        <div class="editorial-line"></div>
+                    </a>
+                    <a href="careers.html" class="menu-item-container" style="text-decoration: none; position: relative; padding: 30px 0; display: flex; align-items: baseline;">
+                        <span class="editorial-number">06</span>
+                        <span class="editorial-text" style="color: #ffffff; font-size: 64px; font-weight: 400; text-transform: uppercase; letter-spacing: 0.02em;">Careers</span>
+                        <div class="editorial-line"></div>
+                    </a>
+                </nav>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div class="mobile-menu" style="display: none; font-family: 'Italiana', serif; position: relative; z-index: 10; height: 100%; width: 100%;">
+            <div style="position: absolute; top: 30px; right: 30px; z-index: 50;">
+                <span class="menu-close-mobile" style="text-transform: uppercase; color: #ffffff; font-size: 12px; letter-spacing: 0.1em; font-family: 'Inter', sans-serif; cursor: pointer;">Close</span>
+            </div>
+            <div style="display: flex; align-items: center; justify-content: center; min-height: 100vh; width: 100%; padding: 60px 30px;">
+                <nav id="mobile-animated-nav" style="display: flex; flex-direction: column; width: 100%;">
+                    <a href="index.html" class="menu-item-container" style="text-decoration: none; position: relative; padding: 25px 0; display: flex; align-items: baseline;">
+                        <span class="editorial-number" style="font-size: 12px; margin-right: 15px;">01</span>
+                        <span class="editorial-text" style="color: #ffffff; font-size: 42px; font-weight: 400; text-transform: uppercase; letter-spacing: 0.02em;">Home</span>
+                        <div class="editorial-line"></div>
+                    </a>
+                    <a href="services.html" class="menu-item-container" style="text-decoration: none; position: relative; padding: 25px 0; display: flex; align-items: baseline;">
+                        <span class="editorial-number" style="font-size: 12px; margin-right: 15px;">02</span>
+                        <span class="editorial-text" style="color: #ffffff; font-size: 42px; font-weight: 400; text-transform: uppercase; letter-spacing: 0.02em;">Services</span>
+                        <div class="editorial-line"></div>
+                    </a>
+                    <a href="our-team.html" class="menu-item-container" style="text-decoration: none; position: relative; padding: 25px 0; display: flex; align-items: baseline;">
+                        <span class="editorial-number" style="font-size: 12px; margin-right: 15px;">03</span>
+                        <span class="editorial-text" style="color: #ffffff; font-size: 42px; font-weight: 400; text-transform: uppercase; letter-spacing: 0.02em;">Team</span>
+                        <div class="editorial-line"></div>
+                    </a>
+                    <a href="work.html" class="menu-item-container" style="text-decoration: none; position: relative; padding: 25px 0; display: flex; align-items: baseline;">
+                        <span class="editorial-number" style="font-size: 12px; margin-right: 15px;">04</span>
+                        <span class="editorial-text" style="color: #ffffff; font-size: 42px; font-weight: 400; text-transform: uppercase; letter-spacing: 0.02em;">Work</span>
+                        <div class="editorial-line"></div>
+                    </a>
+                    <a href="contact.html" class="menu-item-container" style="text-decoration: none; position: relative; padding: 25px 0; display: flex; align-items: baseline;">
+                        <span class="editorial-number" style="font-size: 12px; margin-right: 15px;">05</span>
+                        <span class="editorial-text" style="color: #ffffff; font-size: 42px; font-weight: 400; text-transform: uppercase; letter-spacing: 0.02em;">Contact</span>
+                        <div class="editorial-line"></div>
+                    </a>
+                    <a href="careers.html" class="menu-item-container" style="text-decoration: none; position: relative; padding: 25px 0; display: flex; align-items: baseline;">
+                        <span class="editorial-number" style="font-size: 12px; margin-right: 15px;">06</span>
+                        <span class="editorial-text" style="color: #ffffff; font-size: 42px; font-weight: 400; text-transform: uppercase; letter-spacing: 0.02em;">Careers</span>
+                        <div class="editorial-line"></div>
+                    </a>
+                </nav>
+            </div>
+        </div>
+    </div>
+
+    <!-- Background Grain -->
+    <div class="film-grain"></div>
+
+    <script type="module" src="careers.js"></script>
+</body>
+
+</html>
