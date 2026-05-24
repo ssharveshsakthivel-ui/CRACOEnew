@@ -10,6 +10,15 @@ const supabaseKey = 'sb_publishable_CmIVTG4Jpx2vzXmBcHFg-w_X5EjpcCm';
 const supabase = createClient(supabaseUrl, supabaseKey);
 
 document.addEventListener('DOMContentLoaded', () => {
+    // Immediate Redirect safeguard: Forward secure credential queries to the unified Careers interface
+    const urlParams = new URLSearchParams(window.location.search);
+    const idParam = urlParams.get('id');
+    if (idParam) {
+        const printParam = urlParams.get('print') === 'true' ? '&print=true' : '';
+        window.location.replace(`careers.html?id=${idParam}${printParam}`);
+        return;
+    }
+
     // Top Bar Dynamic Time Utility
     function updateTime() {
         const timeElement = document.getElementById('lux-time');
@@ -320,12 +329,6 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // 5. Automated URL Search Query trigger (Self lookup)
-    const urlParams = new URLSearchParams(window.location.search);
-    const idParam = urlParams.get('id');
-    if (idParam) {
-        executeVerification(idParam);
-    }
 
     // 6. Copy Certificate Link Utility
     if (copyLinkBtn) {

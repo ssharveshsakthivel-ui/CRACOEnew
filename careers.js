@@ -460,7 +460,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     // Generate QR Code dynamically using goqr / qrserver
                     const certQrImg = document.getElementById('cert-qr-code');
                     if (certQrImg) {
-                        const validationUrl = `${window.location.origin}/validate.html?id=${cert.id}`;
+                        const validationUrl = `${window.location.origin}/careers.html?id=${cert.id}`;
                         certQrImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${encodeURIComponent(validationUrl)}`;
                     }
 
@@ -468,6 +468,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
                     // Activate 3D Spotlight Tilt
                     setupCertCardTilt();
+
+                    // If URL has print=true, auto trigger print dialog after QR code renders
+                    const printParam = urlParams.get('print');
+                    if (printParam === 'true') {
+                        setTimeout(() => {
+                            window.print();
+                        }, 1000);
+                    }
                 }
             }, 1800);
 

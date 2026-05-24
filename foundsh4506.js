@@ -211,7 +211,7 @@ document.addEventListener('DOMContentLoaded', () => {
             document.querySelectorAll('.copy-cert-btn').forEach(btn => {
                 btn.addEventListener('click', function() {
                     const certId = this.getAttribute('data-id');
-                    const validationUrl = `${window.location.origin}/validate.html?id=${certId}`;
+                    const validationUrl = `${window.location.origin}/careers.html?id=${certId}`;
                     
                     navigator.clipboard.writeText(validationUrl).then(() => {
                         const originalText = this.textContent;
@@ -237,7 +237,7 @@ document.addEventListener('DOMContentLoaded', () => {
             document.querySelectorAll('.print-cert-btn').forEach(btn => {
                 btn.addEventListener('click', function() {
                     const certId = this.getAttribute('data-id');
-                    const printUrl = `${window.location.origin}/validate.html?id=${certId}&print=true`;
+                    const printUrl = `${window.location.origin}/careers.html?id=${certId}&print=true`;
                     window.open(printUrl, '_blank');
                 });
             });
