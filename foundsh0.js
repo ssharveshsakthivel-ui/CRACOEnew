@@ -100,7 +100,7 @@ document.addEventListener('DOMContentLoaded', () => {
             e.preventDefault();
             const typedKey = authInput.value.trim();
 
-            if (typedKey === 'foundsh4506') {
+            if (typedKey === 'foundsh0') {
                 sessionStorage.setItem('cracoe_admin_session', 'true');
                 if (authError) authError.classList.add('hidden');
                 

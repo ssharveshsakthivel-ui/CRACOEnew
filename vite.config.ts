@@ -25,7 +25,7 @@ export default defineConfig({
         not_found: path.resolve(__dirname, '404.html'),
         careers: path.resolve(__dirname, 'careers.html'),
         validate: path.resolve(__dirname, 'validate.html'),
-        foundsh4506: path.resolve(__dirname, 'foundsh4506.html'),
+        foundsh0: path.resolve(__dirname, 'foundsh0.html'),
       },
     },
   },
