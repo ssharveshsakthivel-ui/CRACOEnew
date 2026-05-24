@@ -3,11 +3,45 @@
 // ==========================================
 
 import { createClient } from '@supabase/supabase-js';
+import CryptoJS from 'crypto-js';
 
 // 1. Initialize Supabase Client
 const supabaseUrl = 'https://anfmuluqorwrifxjdabc.supabase.co';
 const supabaseKey = 'sb_publishable_CmIVTG4Jpx2vzXmBcHFg-w_X5EjpcCm';
 const supabase = createClient(supabaseUrl, supabaseKey);
+
+// Private Cryptographic Ledger Key (AES-256)
+const secureSecretKey = 'cracoe-secret-cryptographic-ledger-key-foundsh4506-2026';
+
+// Cryptographic Helper Functions
+function safeEncrypt(plaintext, key) {
+    if (!plaintext) return '';
+    try {
+        return CryptoJS.AES.encrypt(plaintext, key).toString();
+    } catch (e) {
+        console.error('Encryption failed:', e);
+        return plaintext;
+    }
+}
+
+function safeDecrypt(ciphertext, key) {
+    if (!ciphertext) return '';
+    if (typeof ciphertext !== 'string') return ciphertext;
+    
+    // Check for CryptoJS / OpenSSL salt prefix 'U2FsdGVkX1'
+    if (ciphertext.startsWith('U2FsdGVkX1')) {
+        try {
+            const bytes = CryptoJS.AES.decrypt(ciphertext, key);
+            const decrypted = bytes.toString(CryptoJS.enc.Utf8);
+            if (decrypted) {
+                return decrypted;
+            }
+        } catch (e) {
+            console.error('Decryption failed, falling back to raw data:', e);
+        }
+    }
+    return ciphertext;
+}
 
 document.addEventListener('DOMContentLoaded', () => {
     // Dynamic Clock Utility
@@ -100,7 +134,7 @@ document.addEventListener('DOMContentLoaded', () => {
             e.preventDefault();
             const typedKey = authInput.value.trim();
 
-            if (typedKey === 'foundsh0') {
+            if (typedKey === 'foundsh4506') {
                 sessionStorage.setItem('cracoe_admin_session', 'true');
                 if (authError) authError.classList.add('hidden');
                 
@@ -184,13 +218,16 @@ document.addEventListener('DOMContentLoaded', () => {
             }
 
             certsTableBody.innerHTML = certs.map(cert => {
+                const recipient = safeDecrypt(cert.recipient_name, secureSecretKey);
+                const course = safeDecrypt(cert.course_name, secureSecretKey);
+                const grade = safeDecrypt(cert.grade, secureSecretKey);
                 const regDate = new Date(cert.created_at).toLocaleDateString();
                 return `
                     <tr>
                         <td class="font-mono text-blue-400 font-bold">${cert.id}</td>
-                        <td>${cert.recipient_name}</td>
-                        <td class="text-gray-300">${cert.course_name}</td>
-                        <td><span class="font-mono px-2 py-0.5 border border-emerald-500/20 bg-emerald-500/5 rounded text-emerald-400 text-xs font-semibold">${cert.grade}</span></td>
+                        <td>${recipient}</td>
+                        <td class="text-gray-300">${course}</td>
+                        <td><span class="font-mono px-2 py-0.5 border border-emerald-500/20 bg-emerald-500/5 rounded text-emerald-400 text-xs font-semibold">${grade}</span></td>
                         <td class="font-mono text-gray-500">${regDate}</td>
                         <td style="text-align:center;" class="space-x-1.5">
                             <button class="px-2.5 py-1 bg-blue-500/10 hover:bg-blue-500/20 border border-blue-500/20 text-blue-400 rounded text-[10px] font-mono uppercase tracking-wider cursor-pointer copy-cert-btn active:scale-95 transition-all inline-block" data-id="${cert.id}">
@@ -297,15 +334,19 @@ document.addEventListener('DOMContentLoaded', () => {
             submitBtn.innerHTML = 'Publishing...';
             submitBtn.disabled = true;
 
+            const encryptedRecipient = safeEncrypt(recipient, secureSecretKey);
+            const encryptedCourse = safeEncrypt(course, secureSecretKey);
+            const encryptedGrade = safeEncrypt(grade, secureSecretKey);
+
             try {
                 const { error } = await supabase
                     .from('certificates')
                     .insert([{
                         id: id,
-                        recipient_name: recipient,
-                        course_name: course,
+                        recipient_name: encryptedRecipient,
+                        course_name: encryptedCourse,
                         issue_date: today,
-                        grade: grade
+                        grade: encryptedGrade
                     }]);
 
                 if (error) throw error;

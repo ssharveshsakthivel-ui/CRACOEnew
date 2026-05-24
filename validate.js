@@ -3,11 +3,35 @@
 // ==========================================
 
 import { createClient } from '@supabase/supabase-js';
+import CryptoJS from 'crypto-js';
 
 // 1. Initialize Supabase Client
 const supabaseUrl = 'https://anfmuluqorwrifxjdabc.supabase.co';
 const supabaseKey = 'sb_publishable_CmIVTG4Jpx2vzXmBcHFg-w_X5EjpcCm';
 const supabase = createClient(supabaseUrl, supabaseKey);
+
+// Private Cryptographic Ledger Key (AES-256)
+const secureSecretKey = 'cracoe-secret-cryptographic-ledger-key-foundsh4506-2026';
+
+// Cryptographic Helper Functions
+function safeDecrypt(ciphertext, key) {
+    if (!ciphertext) return '';
+    if (typeof ciphertext !== 'string') return ciphertext;
+    
+    // Check for CryptoJS / OpenSSL salt prefix 'U2FsdGVkX1'
+    if (ciphertext.startsWith('U2FsdGVkX1')) {
+        try {
+            const bytes = CryptoJS.AES.decrypt(ciphertext, key);
+            const decrypted = bytes.toString(CryptoJS.enc.Utf8);
+            if (decrypted) {
+                return decrypted;
+            }
+        } catch (e) {
+            console.error('Decryption failed, falling back to raw data:', e);
+        }
+    }
+    return ciphertext;
+}
 
 document.addEventListener('DOMContentLoaded', () => {
     // Immediate Redirect safeguard: Forward secure credential queries to the unified Careers interface
@@ -222,12 +246,16 @@ document.addEventListener('DOMContentLoaded', () => {
                     errorState.style.display = 'block';
                 } else {
                     // Render Certificate Details Success State
+                    const recipient = safeDecrypt(cert.recipient_name, secureSecretKey);
+                    const course = safeDecrypt(cert.course_name, secureSecretKey);
+                    const grade = safeDecrypt(cert.grade, secureSecretKey);
+
                     // Generate a nice digital mock transaction hash
                     const randomHash = 'SHA256://' + Array.from({length: 24}, () => Math.floor(Math.random()*16).toString(16)).join('').toUpperCase();
                     successNodeId.textContent = randomHash;
                     
-                    successRecipient.textContent = cert.recipient_name;
-                    successCourse.textContent = cert.course_name;
+                    successRecipient.textContent = recipient;
+                    successCourse.textContent = course;
                     successCertId.textContent = cert.id;
                     
                     // Format Date nicely
@@ -239,7 +267,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     });
                     successIssueDate.textContent = formattedDate;
 
-                    successGrade.textContent = cert.grade ? `GRADE ${cert.grade.toUpperCase()}` : 'VERIFIED';
+                    successGrade.textContent = grade ? `GRADE ${grade.toUpperCase()}` : 'VERIFIED';
 
                     // Generate QR Code dynamically using goqr / qrserver
                     const certQrImg = document.getElementById('cert-qr-code');
