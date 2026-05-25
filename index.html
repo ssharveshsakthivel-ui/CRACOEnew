@@ -770,6 +770,9 @@
 
                 // Prevent body scroll
                 document.body.style.overflow = 'hidden';
+                if (window.lenis) {
+                    window.lenis.stop();
+                }
             }
 
             function hideMenu() {
@@ -779,6 +782,9 @@
                 setTimeout(() => {
                     menuOverlay.style.display = 'none';
                     document.body.style.overflow = '';
+                    if (window.lenis) {
+                        window.lenis.start();
+                    }
                 }, 600);
             }
 
