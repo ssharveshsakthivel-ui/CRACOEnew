@@ -530,13 +530,23 @@
                 </div>
 
                 <div class="space-y-1">
-                    <label class="block text-xs font-mono text-gray-400 uppercase">Portfolio / Resume Link</label>
-                    <input type="url" id="app-resume" class="w-full bg-black/40 border border-white/10 rounded-lg p-3 text-sm text-white focus:outline-none focus:border-blue-500" placeholder="e.g. https://github.com/johndoe" required />
+                    <label class="block text-xs font-mono text-gray-400 uppercase">Phone Number</label>
+                    <input type="tel" id="app-phone" class="w-full bg-black/40 border border-white/10 rounded-lg p-3 text-sm text-white focus:outline-none focus:border-blue-500" placeholder="e.g. +91 98765 43210" required />
                 </div>
 
                 <div class="space-y-1">
-                    <label class="block text-xs font-mono text-gray-400 uppercase">Cover Transmission (Optional)</label>
-                    <textarea id="app-message" rows="4" class="w-full bg-black/40 border border-white/10 rounded-lg p-3 text-sm text-white focus:outline-none focus:border-blue-500 resize-none" placeholder="Briefly transmit your engineering context..."></textarea>
+                    <label class="block text-xs font-mono text-gray-400 uppercase">College</label>
+                    <input type="text" id="app-college" class="w-full bg-black/40 border border-white/10 rounded-lg p-3 text-sm text-white focus:outline-none focus:border-blue-500" placeholder="e.g. Namakkal Engineering College" required />
+                </div>
+
+                <div class="space-y-1">
+                    <label class="block text-xs font-mono text-gray-400 uppercase">Department</label>
+                    <input type="text" id="app-dept" class="w-full bg-black/40 border border-white/10 rounded-lg p-3 text-sm text-white focus:outline-none focus:border-blue-500" placeholder="e.g. Computer Science & Engineering" required />
+                </div>
+
+                <div class="space-y-1">
+                    <label class="block text-xs font-mono text-gray-400 uppercase">Resume / Portfolio Link (Optional)</label>
+                    <input type="url" id="app-resume" class="w-full bg-black/40 border border-white/10 rounded-lg p-3 text-sm text-white focus:outline-none focus:border-blue-500" placeholder="e.g. https://github.com/johndoe" />
                 </div>
 
                 <div class="pt-2">
@@ -545,6 +555,22 @@
                     </button>
                 </div>
             </form>
+
+            <!-- Success State (persists modal until manually closed) -->
+            <div id="app-success-state" style="display: none;" class="text-center py-8 space-y-4">
+                <div class="w-16 h-16 bg-emerald-500/10 border border-emerald-500/30 rounded-full flex items-center justify-center text-emerald-500 text-3xl mx-auto animate-pulse">
+                    ✓
+                </div>
+                <div class="space-y-2">
+                    <h4 class="mono-font text-emerald-400 text-sm uppercase tracking-widest font-bold">Transmission Successful</h4>
+                    <p class="text-sm text-gray-400 font-light max-w-sm mx-auto">
+                        Your application has been securely logged to our cloud database.
+                    </p>
+                </div>
+                <p class="text-[11px] text-gray-500 font-mono">
+                    Please use the close button (×) at the top right to return to careers.
+                </p>
+            </div>
         </div>
     </div>
 
@@ -604,7 +630,7 @@
     </footer>
 
     <!-- Dynamic 6-item Menu Overlay -->
-    <div id="menu-overlay" style="position: fixed; top: 0; right: 0; width: 100vw; height: 100vh; z-index: 1000; display: none; font-family: 'Italiana', serif; overflow-y: auto; background-color: #0b0b0b;">
+    <div id="menu-overlay" data-lenis-prevent style="position: fixed; top: 0; right: 0; width: 100vw; height: 100vh; z-index: 1000; display: none; font-family: 'Italiana', serif; overflow-y: auto; background-color: #0b0b0b;">
         <div class="menu-bg-noise" style="position: absolute; inset: 0; opacity: 0.03; background-image: url('data:image/svg+xml,%3Csvg viewBox=&quot;0 0 200 200&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot;%3E%3Cfilter id=&quot;noiseFilter&quot;%3E%3CfeTurbulence type=&quot;fractalNoise&quot; baseFrequency=&quot;0.8&quot; numOctaves=&quot;3&quot; stitchTiles=&quot;stitch&quot;/%3E%3C/filter%3E%3Crect width=&quot;100%&quot; height=&quot;100%&quot; filter=&quot;url(%23noiseFilter)&quot;/%3E%3C/svg%3E'); pointer-events: none;"></div>
         <div style="position: absolute; top: -20%; right: -10%; width: 60vw; height: 60vw; background: radial-gradient(circle, rgba(255,255,255,0.03) 0%, transparent 70%); border-radius: 50%; pointer-events: none; filter: blur(80px);"></div>
         <link href="https://fonts.googleapis.com/css2?family=Italiana&display=swap" rel="stylesheet">

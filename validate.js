@@ -154,6 +154,12 @@ document.addEventListener('DOMContentLoaded', () => {
     const desktopMenu = document.querySelector('.desktop-menu');
     const mobileMenu = document.querySelector('.mobile-menu');
 
+    // Stop scroll propagation to prevent Lenis/body scroll-locking from hijacking overlay scroll
+    if (menuOverlay) {
+        menuOverlay.addEventListener('wheel', (e) => e.stopPropagation(), { passive: true });
+        menuOverlay.addEventListener('touchmove', (e) => e.stopPropagation(), { passive: true });
+    }
+
     function showMenu() {
         if (!menuOverlay) return;
         menuOverlay.style.display = 'block';

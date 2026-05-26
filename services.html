@@ -510,7 +510,7 @@
     </footer>
 
     <!-- Cinematic Menu Overlay -->
-    <div id="menu-overlay"
+    <div id="menu-overlay" data-lenis-prevent
         style="position: fixed; top: 0; right: 0; width: 100vw; height: 100vh; z-index: 1000; display: none; font-family: 'Italiana', serif; overflow-y: auto; background-color: #0b0b0b;">
 
         <!-- Editorial Background -->
@@ -847,6 +847,12 @@
             const menuOverlay = document.getElementById('menu-overlay');
             const desktopMenu = document.querySelector('.desktop-menu');
             const mobileMenu = document.querySelector('.mobile-menu');
+
+            // Stop scroll propagation to prevent Lenis/body scroll-locking from hijacking overlay scroll
+            if (menuOverlay) {
+                menuOverlay.addEventListener('wheel', (e) => e.stopPropagation(), { passive: true });
+                menuOverlay.addEventListener('touchmove', (e) => e.stopPropagation(), { passive: true });
+            }
 
             function showMenu() {
                 if (!menuOverlay) return;

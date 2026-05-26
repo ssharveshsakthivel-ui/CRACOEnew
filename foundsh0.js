@@ -66,6 +66,12 @@ document.addEventListener('DOMContentLoaded', () => {
     const desktopMenu = document.querySelector('.desktop-menu');
     const mobileMenu = document.querySelector('.mobile-menu');
 
+    // Stop scroll propagation to prevent Lenis/body scroll-locking from hijacking overlay scroll
+    if (menuOverlay) {
+        menuOverlay.addEventListener('wheel', (e) => e.stopPropagation(), { passive: true });
+        menuOverlay.addEventListener('touchmove', (e) => e.stopPropagation(), { passive: true });
+    }
+
     function showMenu() {
         if (!menuOverlay) return;
         menuOverlay.style.display = 'block';
@@ -164,28 +170,45 @@ document.addEventListener('DOMContentLoaded', () => {
     // 4. Tab Switches Controls
     const tabCertBtn = document.getElementById('tab-cert-btn');
     const tabJobsBtn = document.getElementById('tab-jobs-btn');
+    const tabRegsBtn = document.getElementById('tab-regs-btn');
     const tabCertPanel = document.getElementById('tab-cert-panel');
     const tabJobsPanel = document.getElementById('tab-jobs-panel');
+    const tabRegsPanel = document.getElementById('tab-regs-panel');
 
-    if (tabCertBtn && tabJobsBtn && tabCertPanel && tabJobsPanel) {
+    if (tabCertBtn && tabJobsBtn && tabRegsBtn && tabCertPanel && tabJobsPanel && tabRegsPanel) {
         tabCertBtn.addEventListener('click', () => {
             tabCertBtn.classList.add('active');
             tabJobsBtn.classList.remove('active');
+            tabRegsBtn.classList.remove('active');
             tabCertPanel.style.display = 'block';
             tabJobsPanel.style.display = 'none';
+            tabRegsPanel.style.display = 'none';
         });
 
         tabJobsBtn.addEventListener('click', () => {
             tabJobsBtn.classList.add('active');
             tabCertBtn.classList.remove('active');
+            tabRegsBtn.classList.remove('active');
             tabCertPanel.style.display = 'none';
             tabJobsPanel.style.display = 'block';
+            tabRegsPanel.style.display = 'none';
+        });
+
+        tabRegsBtn.addEventListener('click', () => {
+            tabRegsBtn.classList.add('active');
+            tabCertBtn.classList.remove('active');
+            tabJobsBtn.classList.remove('active');
+            tabCertPanel.style.display = 'none';
+            tabJobsPanel.style.display = 'none';
+            tabRegsPanel.style.display = 'block';
+            syncRegistrations();
         });
     }
 
-    // 5. Database Registers Sync (Certificates & Jobs)
+    // 5. Database Registers Sync (Certificates & Jobs & Registrations)
     const certsTableBody = document.getElementById('certs-table-body');
     const jobsTableBody = document.getElementById('jobs-table-body');
+    const regsTableBody = document.getElementById('regs-table-body');
 
     // Forms
     const addCertForm = document.getElementById('add-cert-form');
@@ -194,6 +217,7 @@ document.addEventListener('DOMContentLoaded', () => {
     function initializeDashboard() {
         syncCertificates();
         syncJobs();
+        syncRegistrations();
     }
 
     // --- CERTIFICATES REGISTRAR HANDLERS ---
@@ -483,6 +507,94 @@ document.addEventListener('DOMContentLoaded', () => {
                 submitBtn.disabled = false;
             }
         });
+    }
+
+    // --- REGISTRATIONS LEDGER HANDLERS ---
+    let registrationsList = [];
+
+    async function syncRegistrations() {
+        if (!regsTableBody) return;
+
+        try {
+            const { data: regs, error } = await supabase
+                .from('job_applications')
+                .select('*')
+                .order('created_at', { ascending: false });
+
+            if (error) throw error;
+
+            registrationsList = regs || [];
+
+            if (!regs || regs.length === 0) {
+                regsTableBody.innerHTML = `
+                    <tr>
+                        <td colspan="9" class="text-center font-mono text-xs text-gray-500 py-6">// Registration registry is empty. Waiting for applicant transmission...</td>
+                    </tr>
+                `;
+                return;
+            }
+
+            regsTableBody.innerHTML = regs.map(reg => {
+                const regDate = new Date(reg.created_at).toLocaleDateString();
+                const resumeLink = reg.resume_url
+                    ? `<a href="${reg.resume_url}" target="_blank" class="text-blue-400 hover:text-blue-300 underline font-mono text-xs">Open Link ↗</a>`
+                    : '<span class="text-gray-600 font-mono text-xs">Not Provided</span>';
+
+                return `
+                    <tr>
+                        <td class="font-semibold text-white">${reg.candidate_name}</td>
+                        <td class="font-mono text-xs text-blue-400">${reg.job_title}</td>
+                        <td><a href="mailto:${reg.candidate_email}" class="text-gray-300 hover:text-white underline">${reg.candidate_email}</a></td>
+                        <td class="font-mono text-xs text-gray-300">${reg.phone_number}</td>
+                        <td class="text-gray-300">${reg.college}</td>
+                        <td class="text-gray-300">${reg.department}</td>
+                        <td>${resumeLink}</td>
+                        <td class="font-mono text-gray-500">${regDate}</td>
+                        <td style="text-align:center;">
+                            <button class="trash-btn delete-reg-btn cursor-pointer" data-id="${reg.id}" data-name="${reg.candidate_name}">
+                                Delete
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+
+            // Attach dynamic delete listeners
+            document.querySelectorAll('.delete-reg-btn').forEach(btn => {
+                btn.addEventListener('click', async function() {
+                    const id = this.getAttribute('data-id');
+                    const name = this.getAttribute('data-name');
+                    if (confirm(`Remove registration for candidate: ${name}?`)) {
+                        await executeDeleteRegistration(id, name);
+                    }
+                });
+            });
+
+        } catch (err) {
+            console.error(err);
+            regsTableBody.innerHTML = `
+                <tr>
+                    <td colspan="9" class="text-center text-red-500 font-mono text-xs py-6">// Registration sync transaction rejected. Check database policies.</td>
+                </tr>
+            `;
+        }
+    }
+
+    async function executeDeleteRegistration(id, candidateName) {
+        try {
+            const { error } = await supabase
+                .from('job_applications')
+                .delete()
+                .eq('id', id);
+
+            if (error) throw error;
+
+            showToast('Registration Removed', `Registration for '${candidateName}' removed successfully.`);
+            syncRegistrations();
+        } catch (err) {
+            console.error(err);
+            showToast('Action Failed', 'Failed to delete applicant registration.', true);
+        }
     }
 
     // 6. HUD Toast Notification System

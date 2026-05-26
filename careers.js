@@ -143,6 +143,12 @@ document.addEventListener('DOMContentLoaded', () => {
     const desktopMenu = document.querySelector('.desktop-menu');
     const mobileMenu = document.querySelector('.mobile-menu');
 
+    // Stop scroll propagation to prevent Lenis/body scroll-locking from hijacking overlay scroll
+    if (menuOverlay) {
+        menuOverlay.addEventListener('wheel', (e) => e.stopPropagation(), { passive: true });
+        menuOverlay.addEventListener('touchmove', (e) => e.stopPropagation(), { passive: true });
+    }
+
     function showMenu() {
         if (!menuOverlay) return;
         menuOverlay.style.display = 'block';
@@ -344,6 +350,12 @@ document.addEventListener('DOMContentLoaded', () => {
         appJobId.value = id;
         modalJobTitle.textContent = title;
         modalJobMeta.textContent = meta;
+
+        // Ensure form is visible and success state is hidden when opening
+        if (appForm) appForm.style.display = 'block';
+        const appSuccessState = document.getElementById('app-success-state');
+        if (appSuccessState) appSuccessState.style.display = 'none';
+
         appModal.classList.add('active');
         document.body.style.overflow = 'hidden';
         
@@ -356,19 +368,26 @@ document.addEventListener('DOMContentLoaded', () => {
         gsap.to('.modal-panel', { scale: 0.9, opacity: 0, duration: 0.3, ease: 'power2.in', onComplete: () => {
             appModal.classList.remove('active');
             document.body.style.overflow = '';
-            if (appForm) appForm.reset();
+            if (appForm) {
+                appForm.reset();
+                appForm.style.display = 'block';
+            }
+            const appSuccessState = document.getElementById('app-success-state');
+            if (appSuccessState) appSuccessState.style.display = 'none';
         }});
     }
 
     if (closeModelBtn) closeModelBtn.addEventListener('click', closeAppModal);
     if (appModal) {
         appModal.addEventListener('click', (e) => {
-            if (e.target === appModal) closeAppModal();
+            // Disabled outside overlay click closing as per user request:
+            // "the application form should not close untill the user clicking the cross button"
+            // if (e.target === appModal) closeAppModal();
         });
     }
 
     if (appForm) {
-        appForm.addEventListener('submit', (e) => {
+        appForm.addEventListener('submit', async (e) => {
             e.preventDefault();
             const submitBtn = appForm.querySelector('button[type="submit"]');
             const originalBtnText = submitBtn.innerHTML;
@@ -376,17 +395,52 @@ document.addEventListener('DOMContentLoaded', () => {
             submitBtn.innerHTML = 'Transmitting...';
             submitBtn.disabled = true;
 
-            setTimeout(() => {
-                closeAppModal();
+            const jobId = parseInt(document.getElementById('app-job-id').value);
+            const candidateName = document.getElementById('app-name').value.trim();
+            const candidateEmail = document.getElementById('app-email').value.trim();
+            const phoneNumber = document.getElementById('app-phone').value.trim();
+            const college = document.getElementById('app-college').value.trim();
+            const department = document.getElementById('app-dept').value.trim();
+            const resumeUrl = document.getElementById('app-resume').value.trim() || null;
+            const jobTitle = modalJobTitle ? modalJobTitle.textContent : 'Unknown Position';
+
+            try {
+                const { error } = await supabase
+                    .from('job_applications')
+                    .insert([{
+                        job_id: jobId,
+                        candidate_name: candidateName,
+                        candidate_email: candidateEmail,
+                        phone_number: phoneNumber,
+                        college: college,
+                        department: department,
+                        resume_url: resumeUrl,
+                        job_title: jobTitle
+                    }]);
+
+                if (error) throw error;
+
+                // Show success state inside modal instead of closing it
+                if (appForm) {
+                    appForm.reset();
+                    appForm.style.display = 'none';
+                }
+                const appSuccessState = document.getElementById('app-success-state');
+                if (appSuccessState) appSuccessState.style.display = 'block';
+
                 if (hudToast) {
                     hudToast.classList.add('active');
                     setTimeout(() => {
                         hudToast.classList.remove('active');
                     }, 4000);
                 }
+            } catch (err) {
+                console.error('Failed to transmit application to Supabase ledger:', err);
+                alert('Ledger transmission failed. Please check connection and try again.');
+            } finally {
                 submitBtn.innerHTML = originalBtnText;
                 submitBtn.disabled = false;
-            }, 1200);
+            }
         });
     }
 
